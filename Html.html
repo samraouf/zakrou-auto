@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zakrou auto — Location de voitures livrées en Algérie</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        tealBrand: '#0284C7',
+                        tealBrandHover: '#0369A1',
+                        accentGold: '#F59E0B',
+                        accentGoldHover: '#D97706',
+                        whatsapp: '#25D366',
+                        whatsappHover: '#1EBE57',
+                        surface: '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0284C7;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .card-hover {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.12), 0 8px 12px -6px rgba(15, 23, 42, 0.06);
+            border-color: rgba(2, 132, 199, 0.4);
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-tealBrand selection:text-white">
+
+    <!-- ==================== EN-TÊTE (HEADER) ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo SVG Zakrou auto -->
+                <a href="#accueil" class="flex items-center gap-3 group" aria-label="Zakrou auto Accueil">
+                    <svg class="w-11 h-11 shrink-0 group-hover:scale-105 transition-transform" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="64" height="64" rx="16" fill="#0F172A"/>
+                        <path d="M12 37C12 33.6863 14.6863 31 18 31H46C49.3137 31 52 33.6863 52 37V42H12V37Z" fill="#FFFFFF"/>
+                        <path d="M18 31L23.5 21.5C24.5 19.7 26.4 18.6 28.5 18.6H35.5C37.6 18.6 39.5 19.7 40.5 21.5L46 31H18Z" fill="#0284C7"/>
+                        <circle cx="20.5" cy="42" r="5" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5"/>
+                        <circle cx="43.5" cy="42" r="5" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5"/>
+                        <path d="M16 14H48" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+                    </svg>
+                    <div class="leading-tight">
+                        <span class="text-xl font-extrabold tracking-tight text-navy">Zakrou <span class="text-tealBrand">auto</span></span>
+                        <span class="block text-[10px] font-bold uppercase tracking-[0.18em] text-amber-600">Livraison Algérie</span>
+                    </div>
+                </a>
+
+                <!-- Navigation Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#accueil" class="text-sm font-semibold text-slate-600 hover:text-tealBrand transition">Accueil</a>
+                    <a href="#vehicules" class="text-sm font-semibold text-slate-600 hover:text-tealBrand transition">Nos Voitures</a>
+                    <a href="#livraison" class="text-sm font-semibold text-slate-600 hover:text-tealBrand transition">Livraison</a>
+                    <a href="#contact" class="text-sm font-semibold text-slate-600 hover:text-tealBrand transition">Contact</a>
+                </nav>
+
+                <!-- Actions droite -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <button id="openAdminBtn" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-navy text-xs sm:text-sm font-semibold transition">
+                        <i class="fa-solid fa-sliders text-tealBrand"></i>
+                        <span class="hidden sm:inline">Espace Admin</span>
+                    </button>
+                    <a id="headerWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-xl bg-whatsapp hover:bg-whatsappHover text-white text-sm font-bold transition shadow-md shadow-emerald-500/20">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <!-- Bouton Menu Mobile -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2.5 rounded-xl bg-slate-100 text-navy hover:bg-slate-200 border border-slate-200" aria-label="Menu">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg">
+            <a href="#accueil" class="block px-3 py-2.5 rounded-xl text-navy hover:bg-slate-100 hover:text-tealBrand font-semibold mobile-link">Accueil</a>
+            <a href="#vehicules" class="block px-3 py-2.5 rounded-xl text-navy hover:bg-slate-100 hover:text-tealBrand font-semibold mobile-link">Nos Voitures</a>
+            <a href="#livraison" class="block px-3 py-2.5 rounded-xl text-navy hover:bg-slate-100 hover:text-tealBrand font-semibold mobile-link">Livraison</a>
+            <a href="#contact" class="block px-3 py-2.5 rounded-xl text-navy hover:bg-slate-100 hover:text-tealBrand font-semibold mobile-link">Contact</a>
+        </div>
+    </header>
+
+    <!-- ==================== SECTION HÉRO (ACCUEIL) ==================== -->
+    <section id="accueil" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 bg-white overflow-hidden">
+        <!-- Formes décoratives douces -->
+        <div class="absolute top-0 right-0 w-[600px] h-[500px] bg-sky-100/70 blur-[100px] rounded-full pointer-events-none -translate-y-1/3 translate-x-1/4"></div>
+        <div class="absolute bottom-0 left-0 w-[450px] h-[350px] bg-amber-100/60 blur-[100px] rounded-full pointer-events-none translate-y-1/3 -translate-x-1/4"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Texte Héro -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-tealBrand text-xs sm:text-sm font-bold shadow-sm">
+                        <i class="fa-solid fa-plane-arrival text-accentGold"></i>
+                        <span>Livraison directe Aéroport • Hôtel • Domicile</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-navy leading-tight tracking-tight">
+                        Explorez l'Algérie en toute liberté avec <span class="text-tealBrand">Zakrou auto</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Inutile de vous déplacer en agence ! Nous vous livrons votre voiture directement à votre arrivée (Aéroport d'Alger, Oran, Constantine...) ou à votre hôtel, prête à prendre la route.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#vehicules" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-tealBrand hover:bg-tealBrandHover text-white font-bold text-base shadow-lg shadow-sky-600/20 flex items-center justify-center gap-2 transition">
+                            <span>Voir nos voitures</span>
+                            <i class="fa-solid fa-arrow-down text-sm"></i>
+                        </a>
+                        <a id="heroWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-whatsapp hover:bg-whatsappHover text-white font-bold text-base shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2.5 transition">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Réserver sur WhatsApp</span>
+                        </a>
+                    </div>
+                    <!-- Badges de confiance -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-navy">0 km</div>
+                            <div class="text-xs text-slate-500 font-medium">De déplacement</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-navy">24/7</div>
+                            <div class="text-xs text-slate-500 font-medium">Support WhatsApp</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-navy">100%</div>
+                            <div class="text-xs text-slate-500 font-medium">Fiable & propre</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visuel Héro -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-3xl overflow-hidden border border-slate-200 shadow-2xl shadow-slate-900/10 bg-white p-2">
+                        <div class="relative rounded-2xl overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85" 
+                                 onerror="this.src='https://placehold.co/900x600/e2e8f0/0f172a?text=Zakrou+auto+Algerie'"
+                                 alt="Location de voiture en Algérie Zakrou auto" 
+                                 class="w-full h-[300px] sm:h-[400px] lg:h-[440px] object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/10 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between bg-white/95 backdrop-blur-md p-4 rounded-2xl border border-slate-100 shadow-lg">
+                                <div>
+                                    <p class="text-[11px] uppercase tracking-wider text-tealBrand font-bold">Service Voyageurs & Étrangers</p>
+                                    <p class="text-navy font-extrabold text-sm sm:text-base">Remise des clés directement à votre adresse</p>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-key text-lg"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION : NOS VOITURES DISPONIBLES ==================== -->
+    <section id="vehicules" class="py-16 lg:py-24 bg-surface border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- En-tête de section -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-tealBrand font-bold text-sm uppercase tracking-wider">Notre Flotte</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-1">Nos voitures disponibles</h2>
+                    <p class="text-slate-600 mt-2 max-w-2xl">Des véhicules récents, climatisés et économiques, parfaits pour visiter Alger, Oran, la Kabylie, Constantine ou le Sud algérien.</p>
+                </div>
+                <div class="inline-flex items-center gap-2 text-sm text-slate-600 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span id="carsCount" class="font-bold text-navy">0</span> véhicule(s) prêt(s) à livrer
+                </div>
+            </div>
+
+            <!-- Filtres par catégorie -->
+            <div class="flex flex-wrap items-center gap-2.5 mb-10" id="categoryFilters">
+                <button data-category="Tous" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold transition bg-navy text-white shadow-md">
+                    Toutes
+                </button>
+                <button data-category="SUV Compact" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+                    SUV Compact
+                </button>
+                <button data-category="Berline" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+                    Berline
+                </button>
+                <button data-category="Citadine" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+                    Citadine
+                </button>
+            </div>
+
+            <!-- Grille de véhicules -->
+            <div id="carsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
+                <!-- Injecté dynamiquement par JavaScript -->
+            </div>
+
+            <!-- État vide -->
+            <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200">
+                <i class="fa-solid fa-car-rear text-4xl text-slate-300 mb-3"></i>
+                <h3 class="text-xl font-bold text-navy">Aucun véhicule dans cette catégorie</h3>
+                <p class="text-slate-500 mt-1">Choisissez une autre catégorie ou ajoutez un véhicule depuis l'Espace Admin.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION : COMMENT ÇA MARCHE (LIVRAISON DIRECTE) ==================== -->
+    <section id="livraison" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-tealBrand font-bold text-sm uppercase tracking-wider">Simple & Rapide</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2">Comment ça marche ?</h2>
+                <p class="text-slate-600 mt-3">Vous n'avez pas besoin de chercher notre agence : nous venons à vous, partout où vous arrivez en Algérie.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Étape 1 -->
+                <div class="bg-surface border border-slate-200 rounded-3xl p-7 card-hover relative">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-100 text-tealBrand flex items-center justify-center text-2xl font-bold mb-6">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+                    <span class="absolute top-6 right-6 text-4xl font-black text-slate-200/80">01</span>
+                    <h3 class="text-xl font-bold text-navy mb-2">Choisissez votre voiture</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Sélectionnez la SEAT Arona, Škoda, Peugeot 208 ou Renault Clio 5 selon vos besoins et votre itinéraire.</p>
+                </div>
+
+                <!-- Étape 2 -->
+                <div class="bg-surface border border-slate-200 rounded-3xl p-7 card-hover relative">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-whatsapp flex items-center justify-center text-2xl font-bold mb-6">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <span class="absolute top-6 right-6 text-4xl font-black text-slate-200/80">02</span>
+                    <h3 class="text-xl font-bold text-navy mb-2">Indiquez le lieu sur WhatsApp</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Envoyez-nous vos dates et votre lieu de livraison (Aéroport d'Alger, Oran, hôtel ou adresse exacte) en un clic.</p>
+                </div>
+
+                <!-- Étape 3 -->
+                <div class="bg-surface border border-slate-200 rounded-3xl p-7 card-hover relative">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-bold mb-6">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <span class="absolute top-6 right-6 text-4xl font-black text-slate-200/80">03</span>
+                    <h3 class="text-xl font-bold text-navy mb-2">Nous vous livrons les clés</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Notre agent vous accueille directement à l'heure convenue avec la voiture propre, contrôlée et prête à partir.</p>
+                </div>
+            </div>
+
+            <!-- Zones desservies -->
+            <div class="mt-12 bg-navy text-white rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+                <div class="space-y-1 text-center lg:text-left">
+                    <h3 class="text-xl font-bold">Zones de livraison principales en Algérie</h3>
+                    <p class="text-slate-300 text-sm">Alger (Aéroport Houari Boumediene) • Oran • Constantine • Béjaïa • Annaba • Et toute autre ville sur demande</p>
+                </div>
+                <a id="bannerWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 px-6 py-3.5 rounded-2xl bg-accentGold hover:bg-accentGoldHover text-navy font-extrabold text-sm flex items-center gap-2 transition">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Demander une livraison</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PIED DE PAGE (FOOTER) ==================== -->
+    <footer id="contact" class="bg-navy text-white pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+                <!-- Marque + Logo SVG -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="64" height="64" rx="16" fill="#1E293B"/>
+                            <path d="M12 37C12 33.6863 14.6863 31 18 31H46C49.3137 31 52 33.6863 52 37V42H12V37Z" fill="#FFFFFF"/>
+                            <path d="M18 31L23.5 21.5C24.5 19.7 26.4 18.6 28.5 18.6H35.5C37.6 18.6 39.5 19.7 40.5 21.5L46 31H18Z" fill="#0284C7"/>
+                            <circle cx="20.5" cy="42" r="5" fill="#F59E0B" stroke="#1E293B" stroke-width="2.5"/>
+                            <circle cx="43.5" cy="42" r="5" fill="#F59E0B" stroke="#1E293B" stroke-width="2.5"/>
+                            <path d="M16 14H48" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <div class="leading-tight">
+                            <span class="text-xl font-extrabold text-white">Zakrou <span class="text-sky-400">auto</span></span>
+                            <span class="block text-[10px] uppercase tracking-[0.18em] text-amber-400">Livraison Algérie</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Location de voitures fiable pour touristes et visiteurs en Algérie. Livraison directe à l'aéroport ou à votre adresse.
+                    </p>
+                </div>
+
+                <!-- Navigation rapide -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Navigation</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#accueil" class="hover:text-sky-400 transition">Accueil</a></li>
+                        <li><a href="#vehicules" class="hover:text-sky-400 transition">Nos voitures</a></li>
+                        <li><a href="#livraison" class="hover:text-sky-400 transition">Livraison directe</a></li>
+                        <li><button onclick="openAdminModal()" class="hover:text-amber-400 transition text-left">Espace Administrateur</button></li>
+                    </ul>
+                </div>
+
+                <!-- Coordonnées -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Contact</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-whatsapp text-base w-5"></i>
+                            <span id="footerWhatsappDisplay">+213 5 50 00 00 00</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-sky-400 text-base w-5"></i>
+                            <span id="footerEmailDisplay">contact@zakrou-auto.dz</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-accentGold text-base w-5 mt-0.5"></i>
+                            <span id="footerAddressDisplay">Alger, Oran, Constantine & toute l'Algérie</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Réseaux sociaux -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Suivez-nous</h4>
+                    <p class="text-sm text-slate-400 mb-4">Découvrez nos véhicules et actualités sur nos réseaux sociaux.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-blue-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-facebook-f text-lg"></i>
+                        </a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-white hover:text-navy text-slate-300 flex items-center justify-center transition">
+                            <i class="fa-brands fa-tiktok text-lg"></i>
+                        </a>
+                        <a id="footerWhatsappIcon" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-whatsapp text-slate-300 hover:text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© <span id="currentYear"></span> Zakrou auto. Tous droits réservés.</p>
+                <p>Location de voitures avec livraison en Algérie • Réservation directe WhatsApp</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOUTON FLOTTANT WHATSAPP ==================== -->
+    <a id="floatingWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Contacter sur WhatsApp"
+       class="fixed bottom-6 right-6 z-30 w-14 h-14 rounded-full bg-whatsapp hover:bg-whatsappHover text-white flex items-center justify-center shadow-2xl shadow-emerald-600/40 hover:scale-110 transition">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- ==================== MODALE : DÉTAILS VÉHICULE & RÉSERVATION WHATSAPP ==================== -->
+    <div id="detailsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/70 backdrop-blur-sm">
+        <div class="bg-white border border-slate-200 rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto modal-animate shadow-2xl">
+            <div class="relative">
+                <img id="detailImage" src="" alt="" class="w-full h-60 sm:h-72 object-cover rounded-t-3xl">
+                <button onclick="closeDetailsModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-navy flex items-center justify-center shadow-md transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div class="absolute bottom-4 left-4 flex items-center gap-2">
+                    <span id="detailCategory" class="px-3 py-1 rounded-full bg-navy text-white text-xs font-bold uppercase"></span>
+                    <span id="detailYear" class="px-3 py-1 rounded-full bg-white/95 text-navy text-xs font-bold shadow-sm"></span>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h3 id="detailName" class="text-2xl sm:text-3xl font-extrabold text-navy"></h3>
+                    <div class="text-left sm:text-right">
+                        <span id="detailPrice" class="text-2xl sm:text-3xl font-extrabold text-tealBrand"></span>
+                        <span class="text-slate-500 text-sm"> / jour</span>
+                    </div>
+                </div>
+
+                <!-- Caractéristiques -->
+                <div class="grid grid-cols-3 gap-3 bg-surface p-4 rounded-2xl border border-slate-200">
+                    <div class="text-center">
+                        <i class="fa-solid fa-gears text-tealBrand mb-1"></i>
+                        <div class="text-[11px] text-slate-500">Boîte</div>
+                        <div id="detailTransmission" class="text-sm font-bold text-navy"></div>
+                    </div>
+                    <div class="text-center border-x border-slate-200">
+                        <i class="fa-solid fa-gas-pump text-tealBrand mb-1"></i>
+                        <div class="text-[11px] text-slate-500">Carburant</div>
+                        <div id="detailFuel" class="text-sm font-bold text-navy"></div>
+                    </div>
+                    <div class="text-center">
+                        <i class="fa-solid fa-users text-tealBrand mb-1"></i>
+                        <div class="text-[11px] text-slate-500">Places</div>
+                        <div id="detailSeats" class="text-sm font-bold text-navy"></div>
+                    </div>
+                </div>
+
+                <!-- Description complète -->
+                <div>
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Description</h4>
+                    <p id="detailDescription" class="text-slate-600 text-sm sm:text-base leading-relaxed"></p>
+                </div>
+
+                <!-- Choix lieu de livraison & dates -->
+                <div class="bg-sky-50/70 border border-sky-200/80 rounded-2xl p-5 space-y-4">
+                    <h4 class="text-sm font-bold text-navy flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot text-tealBrand"></i>
+                        Détails de votre livraison en Algérie
+                    </h4>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Lieu de livraison souhaité</label>
+                        <select id="bookingLocation" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-navy text-sm font-medium focus:outline-none focus:border-tealBrand">
+                            <option value="Aéroport d'Alger (Houari Boumediene)">Aéroport d'Alger (Houari Boumediene)</option>
+                            <option value="Aéroport d'Oran (Ahmed Ben Bella)">Aéroport d'Oran (Ahmed Ben Bella)</option>
+                            <option value="Aéroport de Constantine (Mohamed Boudiaf)">Aéroport de Constantine (Mohamed Boudiaf)</option>
+                            <option value="Hôtel / Adresse exacte (à préciser)">Hôtel / Adresse exacte (à préciser)</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Date de début</label>
+                            <input type="date" id="bookingStartDate" onchange="updateBookingEstimate()" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-navy text-sm focus:outline-none focus:border-tealBrand">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Date de fin</label>
+                            <input type="date" id="bookingEndDate" onchange="updateBookingEstimate()" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-navy text-sm focus:outline-none focus:border-tealBrand">
+                        </div>
+                    </div>
+                    <div id="bookingEstimateBox" class="hidden flex items-center justify-between pt-3 border-t border-sky-200">
+                        <span class="text-sm text-slate-700">Estimation (<span id="bookingDaysCount" class="font-bold text-navy">0</span> jour(s)) :</span>
+                        <span id="bookingTotalPrice" class="text-xl font-extrabold text-tealBrand">0 €</span>
+                    </div>
+                </div>
+
+                <!-- Bouton WhatsApp -->
+                <button onclick="sendModalBookingWhatsapp()" class="w-full py-4 rounded-2xl bg-whatsapp hover:bg-whatsappHover text-white font-extrabold text-base flex items-center justify-center gap-3 shadow-lg shadow-emerald-500/20 transition">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span>Réserver & me faire livrer via WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODALE : ESPACE ADMINISTRATEUR ==================== -->
+    <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/75 backdrop-blur-sm">
+        <div class="bg-white border border-slate-200 rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto modal-animate shadow-2xl">
+            <!-- Header Admin -->
+            <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-6 py-5 border-b border-slate-200 flex items-center justify-between rounded-t-3xl">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-tealBrand flex items-center justify-center">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-navy">Espace Administrateur — Zakrou auto</h3>
+                        <p class="text-xs text-slate-500">Importez vos vraies photos, modifiez les prix et gérez votre numéro WhatsApp</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminModal()" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-navy flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-8">
+                <!-- Paramètres Contact & WhatsApp -->
+                <div class="bg-surface border border-slate-200 rounded-2xl p-5">
+                    <h4 class="text-sm font-bold text-tealBrand uppercase tracking-wider mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-address-book"></i>
+                        Coordonnées de l'agence
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Numéro WhatsApp (format international)</label>
+                            <input type="text" id="adminWhatsappNumber" placeholder="Ex: 213550123456" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-navy text-sm focus:outline-none focus:border-tealBrand">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Email de contact</label>
+                            <input type="email" id="adminEmail" placeholder="contact@zakrou-auto.dz" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-navy text-sm focus:outline-none focus:border-tealBrand">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Zones de livraison</label>
+                            <input type="text" id="adminAddress" placeholder="Alger, Oran, Constantine..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-navy text-sm focus:outline-none focus:border-tealBrand">
+                        </div>
+                    </div>
+                    <div class="mt-4 flex justify-end">
+                        <button onclick="saveAgencySettings()" class="px-5 py-2.5 rounded-xl bg-navy hover:bg-tealBrand text-white text-sm font-semibold transition">
+                            <i class="fa-solid fa-floppy-disk mr-1.5"></i> Sauvegarder les coordonnées
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Formulaire Ajouter / Modifier un véhicule -->
+                <div class="bg-surface border border-slate-200 rounded-2xl p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 id="carFormTitle" class="text-sm font-bold text-tealBrand uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-plus-circle"></i>
+                            Ajouter un nouveau véhicule
+                        </h4>
+                        <button id="cancelEditBtn" onclick="resetCarForm()" class="hidden text-xs font-semibold text-slate-500 hover:text-navy underline">
+                            Annuler la modification
+                        </button>
+                    </div>
+
+                    <form id="carForm" class="space-y-4">
+                        <input type="hidden" id="editCarId" value="">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nom du modèle *</label>
+                                <input type="text" id="carName" required placeholder="Ex: SEAT Arona" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-navy text-sm focus:outline-none focus:border-tealBrand">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Catégorie *</label>
+                                <select id="carCategory" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-navy text-sm focus:outline-none focus:border-tealBrand">
+                                    <option value="SUV Compact">SUV Compact</option>
+                                    <option value="Berline">Berline</option>
+                                    <option value="Citadine">Citadine</option>
+                                    <option value="Utilitaire">Utilitaire</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Prix par jour (€) *</label>
+                                <input type="number" id="carPrice" required min="1" placeholder="Ex: 45" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-navy text-sm focus:outline-none focus:border-tealBrand">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Boîte de vitesse</label>
+                                <select id="carTransmission" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-navy text-sm focus:outline-none focus:border-tealBrand">
+                                    <option value="Automatique">Automatique</option>
+                                    <option value="Manuelle">Manuelle</option>
+                                    <option value="Manuelle / Auto">Manuelle / Auto</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Carburant</label>
+                                <select id="carFuel" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-navy text-sm focus:outline-none focus:border-tealBrand">
+                                    <option value="Essence">Essence</option>
+                                    <option value="Diesel">Diesel</option>
+                                    <option value="Hybride">Hybride</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Places</label>
+                                    <input type="number" id="carSeats" value="5" min="2" max="9" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-navy text-sm focus:outline-none focus:border-tealBrand">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Année</label>
+                                    <input type="number" id="carYear" value="2024" min="2010" max="2027" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-navy text-sm focus:outline-none focus:border-tealBrand">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Upload photo ou URL -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start pt-2">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Importer votre photo (PC / Téléphone)</label>
+                                <label class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-slate-300 hover:border-tealBrand rounded-2xl cursor-pointer bg-white hover:bg-sky-50/40 transition">
+                                    <div class="flex flex-col items-center justify-center pt-2 pb-2 text-center px-3">
+                                        <i class="fa-solid fa-cloud-arrow-up text-2xl text-tealBrand mb-1"></i>
+                                        <p class="text-xs text-navy font-semibold">Cliquez pour importer une image</p>
+                                        <p class="text-[10px] text-slate-500">JPG, PNG, WEBP</p>
+                                    </div>
+                                    <input id="carImageFile" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                                </label>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Ou coller une URL d'image</label>
+                                    <input type="url" id="carImageUrl" placeholder="https://images.unsplash.com/..." oninput="handleImageUrlPreview(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-navy text-sm focus:outline-none focus:border-tealBrand">
+                                </div>
+                                <div id="imagePreviewContainer" class="hidden flex items-center gap-3 bg-white p-2 rounded-xl border border-slate-200">
+                                    <img id="imagePreview" src="" alt="Aperçu" class="w-20 h-14 object-cover rounded-lg">
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-xs text-emerald-600 font-bold">Image prête</p>
+                                        <button type="button" onclick="clearSelectedImage()" class="text-[11px] text-rose-500 hover:underline">Supprimer l'image</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Description détaillée *</label>
+                            <textarea id="carDescription" rows="3" required placeholder="Options (climatisation, Bluetooth, CarPlay, grand coffre...)..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-navy text-sm focus:outline-none focus:border-tealBrand"></textarea>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button type="submit" id="submitCarBtn" class="px-6 py-3 rounded-xl bg-tealBrand hover:bg-tealBrandHover text-white font-bold text-sm shadow-md flex items-center gap-2 transition">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Publier le véhicule</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Liste de gestion des véhicules -->
+                <div>
+                    <h4 class="text-sm font-bold text-navy uppercase tracking-wider mb-3">Véhicules en ligne (<span id="adminCarsCount">0</span>)</h4>
+                    <div id="adminCarsList" class="space-y-3">
+                        <!-- Injecté dynamiquement -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFICATION TOAST ==================== -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-2xl bg-navy text-white text-sm font-semibold shadow-2xl flex items-center gap-2.5">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastMessage">Action effectuée</span>
+    </div>
+
+    <!-- ==================== LOGIQUE JAVASCRIPT ==================== -->
+    <script>
+        // Nouvelles clés de stockage pour charger la nouvelle flotte Algérie
+        const STORAGE_CARS_KEY = 'zakrou_auto_dz_cars_v2';
+        const STORAGE_SETTINGS_KEY = 'zakrou_auto_dz_settings_v2';
+
+        let agencySettings = {
+            whatsapp: '213550000000',
+            email: 'contact@zakrou-auto.dz',
+            address: "Alger, Oran, Constantine & toute l'Algérie"
+        };
+
+        // Flotte exacte demandée : SEAT Arona, Škoda, Peugeot 208, Renault Clio 5
+        const defaultCars = [
+            {
+                id: 'car-arona',
+                name: 'SEAT Arona',
+                category: 'SUV Compact',
+                price: 45,
+                transmission: 'Automatique / Manuelle',
+                fuel: 'Essence',
+                seats: 5,
+                year: 2024,
+                image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80',
+                description: 'SUV compact élégant et spacieux, idéal pour découvrir l’Algérie en tout confort. Grand coffre pour vos bagages, climatisation, Bluetooth et excellente tenue de route.'
+            },
+            {
+                id: 'car-skoda',
+                name: 'Škoda',
+                category: 'Berline',
+                price: 48,
+                transmission: 'Manuelle',
+                fuel: 'Essence',
+                seats: 5,
+                year: 2024,
+                image: 'https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&w=900&q=80',
+                description: 'Berline/Compacte Škoda spacieuse et confortable (Octavia / Fabia), pensée pour les longs trajets en Algérie. Climatisation, grand espace intérieur et conduite très agréable.'
+            },
+            {
+                id: 'car-208',
+                name: 'Peugeot 208',
+                category: 'Citadine',
+                price: 35,
+                transmission: 'Manuelle',
+                fuel: 'Essence',
+                seats: 5,
+                year: 2024,
+                image: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=900&q=80',
+                description: 'Citadine moderne, agile et très économique. Parfaite pour se déplacer facilement à Alger ou Oran. Équipée de Bluetooth / CarPlay, climatisation et aides au stationnement.'
+            },
+            {
+                id: 'car-clio5',
+                name: 'Renault Clio 5',
+                category: 'Citadine',
+                price: 38,
+                transmission: 'Manuelle / Auto',
+                fuel: 'Essence',
+                seats: 5,
+                year: 2024,
+                image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80',
+                description: 'Citadine polyvalente et très appréciée des voyageurs. Écran tactile, climatisation, faible consommation et confort optimal aussi bien en ville que sur autoroute.'
+            }
+        ];
+
+        let cars = [];
+        let currentCategory = 'Tous';
+        let selectedCarForModal = null;
+        let uploadedImageBase64 = '';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            loadFromStorage();
+            applyAgencySettingsToUI();
+            renderCars();
+            setupEventListeners();
+        });
+
+        function loadFromStorage() {
+            try {
+                const savedSettings = localStorage.getItem(STORAGE_SETTINGS_KEY);
+                if (savedSettings) {
+                    agencySettings = { ...agencySettings, ...JSON.parse(savedSettings) };
+                }
+                const savedCars = localStorage.getItem(STORAGE_CARS_KEY);
+                if (savedCars) {
+                    cars = JSON.parse(savedCars);
+                } else {
+                    cars = [...defaultCars];
+                    saveCarsToStorage();
+                }
+            } catch (e) {
+                cars = [...defaultCars];
+            }
+        }
+
+        function saveCarsToStorage() {
+            try {
+                localStorage.setItem(STORAGE_CARS_KEY, JSON.stringify(cars));
+            } catch (e) {
+                showToast("Mémoire locale pleine. Utilisez une URL d'image ou une photo plus légère.");
+            }
+        }
+
+        function cleanPhoneForWhatsapp(phone) {
+            return (phone || '').replace(/[^0-9]/g, '');
+        }
+
+        function buildWhatsappUrl(message) {
+            const num = cleanPhoneForWhatsapp(agencySettings.whatsapp) || '213550000000';
+            return `https://wa.me/${num}?text=${encodeURIComponent(message)}`;
+        }
+
+        function applyAgencySettingsToUI() {
+            const displayPhone = agencySettings.whatsapp.startsWith('+') ? agencySettings.whatsapp : `+${agencySettings.whatsapp}`;
+            document.getElementById('footerWhatsappDisplay').textContent = displayPhone;
+            document.getElementById('footerEmailDisplay').textContent = agencySettings.email;
+            document.getElementById('footerAddressDisplay').textContent = agencySettings.address;
+
+            const generalMsg = "Bonjour Zakrou auto, je visite l'Algérie et je souhaite louer une voiture avec livraison directe. Pouvez-vous m'informer de vos disponibilités ?";
+            const generalUrl = buildWhatsappUrl(generalMsg);
+            document.getElementById('headerWhatsappBtn').href = generalUrl;
+            document.getElementById('heroWhatsappBtn').href = generalUrl;
+            document.getElementById('bannerWhatsappBtn').href = generalUrl;
+            document.getElementById('footerWhatsappIcon').href = generalUrl;
+            document.getElementById('floatingWhatsappBtn').href = generalUrl;
+
+            document.getElementById('adminWhatsappNumber').value = agencySettings.whatsapp;
+            document.getElementById('adminEmail').value = agencySettings.email;
+            document.getElementById('adminAddress').value = agencySettings.address;
+        }
+
+        function saveAgencySettings() {
+            const phone = document.getElementById('adminWhatsappNumber').value.trim();
+            const email = document.getElementById('adminEmail').value.trim();
+            const address = document.getElementById('adminAddress').value.trim();
+
+            if (!phone) {
+                showToast('Veuillez saisir un numéro WhatsApp valide.');
+                return;
+            }
+            agencySettings = { whatsapp: phone, email: email || 'contact@zakrou-auto.dz', address: address || 'Algérie' };
+            localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(agencySettings));
+            applyAgencySettingsToUI();
+            renderCars();
+            showToast('Coordonnées sauvegardées avec succès !');
+        }
+
+        function renderCars() {
+            const grid = document.getElementById('carsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const filtered = currentCategory === 'Tous' ? cars : cars.filter(c => c.category === currentCategory);
+
+            document.getElementById('carsCount').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(car => {
+                const waMsg = `Bonjour Zakrou auto, je souhaite réserver la ${car.name} (${car.price} €/jour) avec livraison en Algérie. Est-elle disponible ?`;
+                const waLink = buildWhatsappUrl(waMsg);
+                const imgSrc = car.image || 'https://placehold.co/800x500/e2e8f0/0f172a?text=Zakrou+auto';
+
+                return `
+                <article class="bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col card-hover shadow-sm">
+                    <div class="relative overflow-hidden group cursor-pointer" onclick="openDetailsModal('${car.id}')">
+                        <img src="${imgSrc}" alt="${escapeHtml(car.name)}"
+                             onerror="this.src='https://placehold.co/800x500/e2e8f0/0f172a?text=${encodeURIComponent(car.name)}'"
+                             class="w-full h-52 object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 text-navy text-[11px] font-bold uppercase tracking-wide shadow-sm">
+                            ${escapeHtml(car.category)}
+                        </span>
+                        <span class="absolute bottom-3.5 right-3.5 px-3 py-1 rounded-xl bg-navy/90 text-white font-extrabold text-sm shadow-md">
+                            ${car.price} €<span class="text-[11px] font-normal text-slate-300">/j</span>
+                        </span>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-extrabold text-navy leading-snug">${escapeHtml(car.name)}</h3>
+                            <span class="text-xs font-semibold text-tealBrand bg-sky-50 px-2 py-0.5 rounded-md border border-sky-200">${car.year || '2024'}</span>
+                        </div>
+
+                        <p class="text-sm text-slate-600 line-clamp-2 mb-4 flex-1">
+                            ${escapeHtml(car.description)}
+                        </p>
+
+                        <div class="grid grid-cols-3 gap-1.5 py-3 mb-4 border-y border-slate-100 text-[11px] font-semibold text-slate-700">
+                            <div class="flex items-center gap-1 min-w-0">
+                                <i class="fa-solid fa-gears text-tealBrand shrink-0"></i>
+                                <span class="truncate">${escapeHtml(car.transmission)}</span>
+                            </div>
+                            <div class="flex items-center gap-1 justify-center">
+                                <i class="fa-solid fa-gas-pump text-tealBrand shrink-0"></i>
+                                <span class="truncate">${escapeHtml(car.fuel)}</span>
+                            </div>
+                            <div class="flex items-center gap-1 justify-end">
+                                <i class="fa-solid fa-users text-tealBrand shrink-0"></i>
+                                <span>${car.seats} pl.</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+                            <a href="${waLink}" target="_blank" rel="noopener noreferrer"
+                               class="w-full py-3 rounded-xl bg-whatsapp hover:bg-whatsappHover text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-500/15 transition">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Réserver via WhatsApp</span>
+                            </a>
+                            <button onclick="openDetailsModal('${car.id}')"
+                                    class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy font-semibold text-xs transition">
+                                Choisir lieu de livraison & dates
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function setupEventListeners() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('active', 'bg-navy', 'text-white', 'shadow-md');
+                        b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                    });
+                    btn.classList.add('active', 'bg-navy', 'text-white', 'shadow-md');
+                    btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+
+                    currentCategory = btn.dataset.category;
+                    renderCars();
+                });
+            });
+
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            document.getElementById('openAdminBtn').addEventListener('click', openAdminModal);
+            document.getElementById('carForm').addEventListener('submit', handleCarFormSubmit);
+
+            document.getElementById('detailsModal').addEventListener('click', (e) => {
+                if (e.target.id === 'detailsModal') closeDetailsModal();
+            });
+            document.getElementById('adminModal').addEventListener('click', (e) => {
+                if (e.target.id === 'adminModal') closeAdminModal();
+            });
+        }
+
+        function openDetailsModal(carId) {
+            const car = cars.find(c => c.id === carId);
+            if (!car) return;
+            selectedCarForModal = car;
+
+            document.getElementById('detailImage').src = car.image || 'https://placehold.co/800x500/e2e8f0/0f172a?text=Zakrou+auto';
+            document.getElementById('detailCategory').textContent = car.category;
+            document.getElementById('detailYear').textContent = car.year || '2024';
+            document.getElementById('detailName').textContent = car.name;
+            document.getElementById('detailPrice').textContent = `${car.price} €`;
+            document.getElementById('detailTransmission').textContent = car.transmission;
+            document.getElementById('detailFuel').textContent = car.fuel;
+            document.getElementById('detailSeats').textContent = `${car.seats} places`;
+            document.getElementById('detailDescription').textContent = car.description;
+
+            document.getElementById('bookingStartDate').value = '';
+            document.getElementById('bookingEndDate').value = '';
+            document.getElementById('bookingEstimateBox').classList.add('hidden');
+
+            document.getElementById('detailsModal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeDetailsModal() {
+            document.getElementById('detailsModal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+            selectedCarForModal = null;
+        }
+
+        function updateBookingEstimate() {
+            if (!selectedCarForModal) return;
+            const start = document.getElementById('bookingStartDate').value;
+            const end = document.getElementById('bookingEndDate').value;
+            const box = document.getElementById('bookingEstimateBox');
+
+            if (start && end) {
+                const diffDays = Math.ceil((new Date(end) - new Date(start)) / (1000 * 60 * 60 * 24));
+                if (diffDays > 0) {
+                    document.getElementById('bookingDaysCount').textContent = diffDays;
+                    document.getElementById('bookingTotalPrice').textContent = `${diffDays * selectedCarForModal.price} €`;
+                    box.classList.remove('hidden');
+                    return;
+                }
+            }
+            box.classList.add('hidden');
+        }
+
+        function sendModalBookingWhatsapp() {
+            if (!selectedCarForModal) return;
+            const location = document.getElementById('bookingLocation').value;
+            const start = document.getElementById('bookingStartDate').value;
+            const end = document.getElementById('bookingEndDate').value;
+
+            let msg = `Bonjour Zakrou auto, je souhaite réserver la ${selectedCarForModal.name} (${selectedCarForModal.price} €/jour).`;
+            msg += `\nLieu de livraison souhaité : ${location}.`;
+
+            if (start && end) {
+                const diffDays = Math.ceil((new Date(end) - new Date(start)) / (1000 * 60 * 60 * 24));
+                if (diffDays > 0) {
+                    msg += `\nDates : du ${start} au ${end} (${diffDays} jour(s)).`;
+                    msg += `\nTotal estimé : ${diffDays * selectedCarForModal.price} €.`;
+                }
+            }
+            msg += `\nMerci de me confirmer la disponibilité !`;
+
+            window.open(buildWhatsappUrl(msg), '_blank', 'noopener,noreferrer');
+        }
+
+        function openAdminModal() {
+            renderAdminCarsList();
+            document.getElementById('adminModal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+            resetCarForm();
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedImageBase64 = e.target.result;
+                document.getElementById('carImageUrl').value = '';
+                document.getElementById('imagePreview').src = uploadedImageBase64;
+                document.getElementById('imagePreviewContainer').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleImageUrlPreview(url) {
+            if (url.trim()) {
+                uploadedImageBase64 = '';
+                document.getElementById('imagePreview').src = url.trim();
+                document.getElementById('imagePreviewContainer').classList.remove('hidden');
+            } else {
+                document.getElementById('imagePreviewContainer').classList.add('hidden');
+            }
+        }
+
+        function clearSelectedImage() {
+            uploadedImageBase64 = '';
+            document.getElementById('carImageFile').value = '';
+            document.getElementById('carImageUrl').value = '';
+            document.getElementById('imagePreviewContainer').classList.add('hidden');
+        }
+
+        function handleCarFormSubmit(e) {
+            e.preventDefault();
+            const editId = document.getElementById('editCarId').value;
+            const imageUrlInput = document.getElementById('carImageUrl').value.trim();
+            const finalImage = uploadedImageBase64 || imageUrlInput || 'https://placehold.co/800x500/e2e8f0/0f172a?text=Zakrou+auto';
+
+            const carData = {
+                id: editId || 'car-' + Date.now(),
+                name: document.getElementById('carName').value.trim(),
+                category: document.getElementById('carCategory').value,
+                price: Number(document.getElementById('carPrice').value),
+                transmission: document.getElementById('carTransmission').value,
+                fuel: document.getElementById('carFuel').value,
+                seats: Number(document.getElementById('carSeats').value) || 5,
+                year: Number(document.getElementById('carYear').value) || 2024,
+                image: finalImage,
+                description: document.getElementById('carDescription').value.trim()
+            };
+
+            if (editId) {
+                const idx = cars.findIndex(c => c.id === editId);
+                if (idx !== -1) cars[idx] = carData;
+                showToast('Véhicule mis à jour avec succès !');
+            } else {
+                cars.unshift(carData);
+                showToast('Nouveau véhicule ajouté !');
+            }
+
+            saveCarsToStorage();
+            renderCars();
+            renderAdminCarsList();
+            resetCarForm();
+        }
+
+        function editCar(carId) {
+            const car = cars.find(c => c.id === carId);
+            if (!car) return;
+
+            document.getElementById('editCarId').value = car.id;
+            document.getElementById('carName').value = car.name;
+            document.getElementById('carCategory').value = car.category;
+            document.getElementById('carPrice').value = car.price;
+            document.getElementById('carTransmission').value = car.transmission;
+            document.getElementById('carFuel').value = car.fuel;
+            document.getElementById('carSeats').value = car.seats;
+            document.getElementById('carYear').value = car.year || 2024;
+            document.getElementById('carDescription').value = car.description;
+
+            if (car.image && car.image.startsWith('data:')) {
+                uploadedImageBase64 = car.image;
+                document.getElementById('carImageUrl').value = '';
+            } else {
+                uploadedImageBase64 = '';
+                document.getElementById('carImageUrl').value = car.image || '';
+            }
+            document.getElementById('imagePreview').src = car.image;
+            document.getElementById('imagePreviewContainer').classList.remove('hidden');
+
+            document.getElementById('carFormTitle').innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Modifier le véhicule';
+            document.getElementById('submitCarBtn').innerHTML = '<i class="fa-solid fa-check"></i><span>Enregistrer les modifications</span>';
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+
+            document.getElementById('adminModal').querySelector('.max-h-\\[92vh\\]').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function deleteCar(carId) {
+            cars = cars.filter(c => c.id !== carId);
+            saveCarsToStorage();
+            renderCars();
+            renderAdminCarsList();
+            showToast('Véhicule supprimé.');
+        }
+
+        function resetCarForm() {
+            document.getElementById('carForm').reset();
+            document.getElementById('editCarId').value = '';
+            clearSelectedImage();
+            document.getElementById('carFormTitle').innerHTML = '<i class="fa-solid fa-plus-circle"></i> Ajouter un nouveau véhicule';
+            document.getElementById('submitCarBtn').innerHTML = '<i class="fa-solid fa-plus"></i><span>Publier le véhicule</span>';
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+        }
+
+        function renderAdminCarsList() {
+            const list = document.getElementById('adminCarsList');
+            document.getElementById('adminCarsCount').textContent = cars.length;
+
+            if (cars.length === 0) {
+                list.innerHTML = `<p class="text-sm text-slate-500 italic py-4">Aucun véhicule enregistré.</p>`;
+                return;
+            }
+
+            list.innerHTML = cars.map(car => `
+                <div class="flex items-center justify-between gap-4 bg-white border border-slate-200 p-3 rounded-2xl">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${car.image}" onerror="this.src='https://placehold.co/120x80/e2e8f0/0f172a?text=Auto'" alt="${escapeHtml(car.name)}" class="w-16 h-12 object-cover rounded-xl shrink-0">
+                        <div class="min-w-0">
+                            <p class="text-sm font-bold text-navy truncate">${escapeHtml(car.name)}</p>
+                            <p class="text-xs text-slate-500">${escapeHtml(car.category)} • <span class="text-tealBrand font-bold">${car.price} €/j</span></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="editCar('${car.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-tealBrand hover:text-white text-navy text-xs font-semibold transition">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button onclick="deleteCar('${car.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-semibold transition">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
